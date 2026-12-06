@@ -54,8 +54,6 @@ suhail-portfolio/
 │   │   └── purple-rose.svg     # Handcrafted purple rose signature botanical artwork
 │   ├── icons/                  # SVG assets
 │   └── fonts/                  # Font resources
-├── CV SUHAIL SIFHEEQ - HR .pdf # Primary verified source document
-├── CV for HR Suhail Sidheeq from India.pdf # Supplementary material
 └── README.md                   # Project documentation & local running instructions
 ```
 
@@ -117,5 +115,5 @@ The two official photographs of Suhail have been integrated and calibrated:
 - **HTML5 & CSS3 Standards:** Semantic markup, valid CSS properties, accessible headings (`h1` through `h4`), visible focus outlines, and full ARIA landmarks.
 - **Responsive Viewport Testing:** Tested and verified at standard desktop (1440×900, 1920×1080), tablet (768×1024), and mobile (390×844) viewport resolutions.
 - **Zero Console Errors:** Verified with automated headless browser test harness.
-- **Content Accuracy:** Strictly follows the primary CV (`CV SUHAIL SIFHEEQ - HR .pdf`), ensuring current role at MS GES / MS Holdings is prominently featured while preserving chronological accuracy for Meitra Hospital, Aster MIMS, YFYD, Creative Video Tech, and TiE Kerala.
+- **Content Accuracy:** Ensures current role at MS GES / MS Holdings is prominently featured while preserving chronological accuracy for Meitra Hospital, Aster MIMS, YFYD, Creative Video Tech, and TiE Kerala.
 
