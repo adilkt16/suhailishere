@@ -1,0 +1,21 @@
+{
+  "name": "Suhail Sidheeq Thandu Parakkal — Portfolio",
+  "short_name": "Suhail Sidheeq",
+  "description": "Executive Support, Business Operations & Human Capital Systems portfolio of Suhail Sidheeq Thandu Parakkal.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1120",
+  "theme_color": "#0B1120",
+  "icons": [
+    {
+      "src": "/assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
