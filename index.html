@@ -28,8 +28,9 @@
     rel="stylesheet">
 
   <!-- Favicon SVG -->
+  <meta name="theme-color" content="#0B1120">
   <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23000000'/%3E%3Ctext x='16' y='21' font-size='13' font-family='sans-serif' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%230B1120'/%3E%3Ctext x='16' y='21' font-size='13' font-family='sans-serif' font-weight='700' fill='%23E2B857' text-anchor='middle'%3ESS%3C/text%3E%3C/svg%3E">
 
   <!-- Stylesheets -->
   <link rel="stylesheet" href="css/style.css">
@@ -39,7 +40,7 @@
 
 <body>
 
-  <!-- Dynamic Atmospheric Background Canvas (#220C3F & Deep Black Gradient) -->
+  <!-- Dynamic Atmospheric Background Canvas (Executive Midnight Navy & Slate) -->
   <div class="dynamic-ambient-canvas" aria-hidden="true">
     <div class="ambient-orb ambient-orb-1"></div>
     <div class="ambient-orb ambient-orb-2"></div>
@@ -66,7 +67,6 @@
         <nav class="header-nav" aria-label="Primary Navigation">
           <a href="#about" class="header-link">About</a>
           <a href="#experience" class="header-link">Experience</a>
-          <a href="#philosophy" class="header-link">Philosophy</a>
           <a href="#credentials" class="header-link">Credentials</a>
           <a href="personal-journey.html" class="header-link header-link-personal">
             <span>Personal Journey</span>
@@ -106,7 +106,6 @@
       <a href="#hero" class="mobile-drawer-link">Home</a>
       <a href="#about" class="mobile-drawer-link">About</a>
       <a href="#experience" class="mobile-drawer-link">Experience</a>
-      <a href="#philosophy" class="mobile-drawer-link">Philosophy</a>
       <a href="#credentials" class="mobile-drawer-link">Credentials</a>
       <a href="personal-journey.html" class="mobile-drawer-link mobile-drawer-link-personal">
         <span>Personal Journey</span>
@@ -193,7 +192,40 @@
   </section>
 
   <!-- =========================================================================
-       About Section
+       Key Impact Metrics Bar (Directly Below Hero)
+       ========================================================================= -->
+  <section id="impact" class="impact-metrics-section" aria-label="Key Operational Impact Metrics">
+    <div class="container">
+      <div class="impact-metrics-bar">
+        <div class="impact-metric-item">
+          <span class="impact-metric-value">537+</span>
+          <span class="impact-metric-label">Employees Supported</span>
+          <span class="impact-metric-sub">HR Operations</span>
+        </div>
+
+        <div class="impact-metric-item">
+          <span class="impact-metric-value">200+</span>
+          <span class="impact-metric-label">JCI Audit Files Verified</span>
+          <span class="impact-metric-sub">Accreditation Compliance</span>
+        </div>
+
+        <div class="impact-metric-item">
+          <span class="impact-metric-value">53</span>
+          <span class="impact-metric-label">Recruitment TATs Delivered</span>
+          <span class="impact-metric-sub">Clinical &amp; Support Hiring</span>
+        </div>
+
+        <div class="impact-metric-item">
+          <span class="impact-metric-value">5</span>
+          <span class="impact-metric-label">Languages</span>
+          <span class="impact-metric-sub">English, Arabic, Malayalam, Hindi, Urdu</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =========================================================================
+       About Section (Includes Guiding Philosophy)
        ========================================================================= -->
   <section id="about" class="portfolio-section" aria-labelledby="about-heading">
     <div class="main_container">
@@ -241,6 +273,65 @@
 
       <!-- Glowing Divider Line -->
       <div class="divider-glow"></div>
+
+      <!-- Guiding Philosophy (Merged into About Section) -->
+      <div id="philosophy" class="about-philosophy-wrap">
+        <div class="philosophy-container">
+          <div class="philosophy-box reveal">
+
+            <!-- Left Column: Executive Brand Title -->
+            <div class="philosophy-left-col">
+              <div class="bg-watermark">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
+                </svg>
+              </div>
+              <div class="philosophy-tagline">
+                <h3 id="philosophy-heading">Guiding Principles</h3>
+                <p>Work Ethic &amp; Philosophy</p>
+              </div>
+            </div>
+
+            <!-- Right Column: Core Objective & Guiding Pillars -->
+            <div class="philosophy-right-col">
+              <blockquote class="philosophy-quote-lead">
+                "Driven by a clear mindset to align daily execution with organizational goals—taking initiative,
+                empowering teams, and continuously unlearning and relearning to deliver measurable results."
+              </blockquote>
+
+              <div class="philosophy-pillars-grid">
+                <div class="philosophy-pillar">
+                  <div class="pillar-number">01 / ALIGNMENT</div>
+                  <h4 class="pillar-title">Strategic Goal Alignment</h4>
+                  <p class="pillar-desc">
+                    Commitment to aligning personal daily focus with institutional objectives, ensuring tasks directly
+                    advance executive priorities and measurable outcomes.
+                  </p>
+                </div>
+
+                <div class="philosophy-pillar">
+                  <div class="pillar-number">02 / LEADERSHIP</div>
+                  <h4 class="pillar-title">Initiative &amp; Team Support</h4>
+                  <p class="pillar-desc">
+                    Taking proactive ownership of operational bottlenecks while actively elevating and supporting colleagues
+                    to build a dependable, collaborative culture.
+                  </p>
+                </div>
+
+                <div class="philosophy-pillar">
+                  <div class="pillar-number">03 / AGILITY</div>
+                  <h4 class="pillar-title">Unlearning &amp; Relearning</h4>
+                  <p class="pillar-desc">
+                    Maintaining intellectual agility: letting go of outdated practices to rapidly assimilate modern
+                    systems, analytical methodologies, and executive workflows.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
 
       <!-- Core Operational Competencies: Hexagonal Honeycomb Architecture -->
       <div class="about-competencies-section reveal">
@@ -440,22 +531,14 @@
           </div>
 
           <ul class="experience-responsibilities">
-            <li>Provide executive support to the Associate Vice President in managing priorities, schedules, meetings,
-              high-level correspondence, and day-to-day business activities.</li>
-            <li>Coordinate with internal teams and external stakeholders to ensure timely communication, follow-ups, and
-              seamless execution of key assignments.</li>
-            <li>Prepare, structure, and organize reports, executive presentations, meeting briefs, and
-              management-related materials.</li>
-            <li>Track action items, organizational deadlines, and deliverables, ensuring timely follow-up, status
-              reporting, and closure.</li>
-            <li>Support the Associate Vice President in strategic initiatives, project coordination, business
-              operations, and management activities.</li>
-            <li>Handle sensitive information and executive communications with a high level of confidentiality,
-              professionalism, and discretion.</li>
-            <li>Assist in research, data compilation, analysis, and preparation of strategic insights to support
-              executive decision-making.</li>
-            <li>Act as an operational coordination bridge between leadership and relevant teams, facilitating smooth
-              information flow and effective cross-functional execution.</li>
+            <li>Direct daily executive operations for the AVP Office, managing high-priority schedules, cross-border
+              correspondence, and strategic initiatives.</li>
+            <li>Synthesize complex operational data into concise C-suite briefs, executive presentations, and actionable
+              intelligence for leadership decision-making.</li>
+            <li>Act as the primary operational bridge across regional networks and functional teams, driving
+              accountability and timely closure on key deliverables.</li>
+            <li>Safeguard sensitive corporate communications and confidential executive files with strict institutional
+              discretion.</li>
           </ul>
 
           <div class="skills-applied-wrap">
@@ -649,61 +732,165 @@
   </section>
 
   <!-- =========================================================================
-       Life Mission / Professional Philosophy Section
+       Selected Frameworks / Proof of Work Section (Sanitized Visual Previews)
        ========================================================================= -->
-  <section id="philosophy" class="portfolio-section" aria-labelledby="philosophy-heading">
-    <div class="container philosophy-container">
-      <div class="philosophy-box reveal">
+  <section id="frameworks" class="portfolio-section" aria-labelledby="frameworks-heading">
+    <div class="container frameworks-container">
+      <div class="frameworks-header reveal">
+        <span class="section-eyebrow">Operational Artifacts</span>
+        <h2 id="frameworks-heading" class="section-title">Selected Frameworks &amp; Proof of Work</h2>
+        <p class="section-description" style="margin: 0 auto;">
+          Sanitized visual previews of executive briefing templates, structured HR workflows, and analytical
+          dashboards built to turn operational complexity into decisive clarity.
+        </p>
+      </div>
 
-        <!-- Left Column: Dark Editorial Brand Title -->
-        <div class="philosophy-left-col">
-          <div class="bg-watermark">
-            <svg viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
-            </svg>
-          </div>
-          <div class="philosophy-tagline">
-            <h2 id="philosophy-heading">Guiding Principles</h2>
-            <p>Work Ethic & Philosophy</p>
-          </div>
-        </div>
+      <div class="frameworks-grid">
 
-        <!-- Right Column: Core Objective & Guiding Pillars -->
-        <div class="philosophy-right-col">
-          <blockquote class="philosophy-quote-lead">
-            "A clear mindset to achieve the best goal that aligns with the organisation that I am committed to bring
-            results. I like to take initiatives, support subordinates and constantly unlearn and relearn."
-          </blockquote>
-
-          <div class="philosophy-pillars-grid">
-            <div class="philosophy-pillar">
-              <div class="pillar-number">01 / ALIGNMENT</div>
-              <h3 class="pillar-title">Strategic Goal Alignment</h3>
-              <p class="pillar-desc">
-                Commitment to aligning personal daily focus with institutional objectives, ensuring tasks directly
-                advance executive priorities and measurable outcomes.
-              </p>
+        <!-- Card 1: Executive Briefing & Decision Matrix Template -->
+        <article class="framework-card reveal">
+          <div>
+            <div class="framework-preview-shell" aria-hidden="true">
+              <div class="preview-topbar">
+                <span>AVP BRIEF · MATRIX</span>
+                <span class="preview-pill gold">EXEC READY</span>
+              </div>
+              <div class="matrix-rows">
+                <div class="matrix-row header">
+                  <span>Initiative</span>
+                  <span>Impact</span>
+                  <span style="text-align: right;">Status</span>
+                </div>
+                <div class="matrix-row">
+                  <span class="matrix-task">Regional Ops Cadence</span>
+                  <span class="matrix-impact">High · P1</span>
+                  <span class="matrix-status done">Approved</span>
+                </div>
+                <div class="matrix-row">
+                  <span class="matrix-task">Vendor SLA Review</span>
+                  <span class="matrix-impact">Med · P2</span>
+                  <span class="matrix-status">In Brief</span>
+                </div>
+                <div class="matrix-row">
+                  <span class="matrix-task">Cross-Border SOP</span>
+                  <span class="matrix-impact">High · P1</span>
+                  <span class="matrix-status done">Tracked</span>
+                </div>
+              </div>
             </div>
 
-            <div class="philosophy-pillar">
-              <div class="pillar-number">02 / LEADERSHIP</div>
-              <h3 class="pillar-title">Initiative & Team Support</h3>
-              <p class="pillar-desc">
-                Taking proactive ownership of operational bottlenecks while actively elevating and supporting colleagues
-                to build a dependable, collaborative culture.
-              </p>
-            </div>
-
-            <div class="philosophy-pillar">
-              <div class="pillar-number">03 / AGILITY</div>
-              <h3 class="pillar-title">Unlearning & Relearning</h3>
-              <p class="pillar-desc">
-                Maintaining intellectual agility: letting go of outdated practices to rapidly assimilate modern systems,
-                analytical methodologies, and executive workflows.
+            <div class="framework-body" style="margin-top: 1.25rem;">
+              <span class="framework-category">Executive Office</span>
+              <h3 class="framework-title">Executive Briefing &amp; Decision Matrix Template</h3>
+              <p class="framework-desc">
+                One-page AVP briefing architecture pairing priority scoring, stakeholder ownership, and action closure
+                tracking for rapid leadership reviews.
               </p>
             </div>
           </div>
-        </div>
+
+          <div class="framework-footer-tags">
+            <span class="skill-tag">C-Suite Briefs</span>
+            <span class="skill-tag">Action Tracking</span>
+          </div>
+        </article>
+
+        <!-- Card 2: HR Standard Operating Procedure (SOP) Workflow -->
+        <article class="framework-card reveal delay-1">
+          <div>
+            <div class="framework-preview-shell" aria-hidden="true">
+              <div class="preview-topbar">
+                <span>HR SOP · HIRING FLOW</span>
+                <span class="preview-pill">53 TATs MET</span>
+              </div>
+              <div class="sop-flow-steps">
+                <div class="sop-step-node">
+                  <span class="sop-step-num">STEP 01</span>
+                  <span class="sop-step-name">Role Intake &amp; SLA</span>
+                  <span class="sop-step-meta">Dept head sign-off</span>
+                </div>
+                <div class="sop-step-node">
+                  <span class="sop-step-num">STEP 02</span>
+                  <span class="sop-step-name">Panel Screening</span>
+                  <span class="sop-step-meta">Structured rubric</span>
+                </div>
+                <div class="sop-step-node">
+                  <span class="sop-step-num">STEP 03</span>
+                  <span class="sop-step-name">JCI File Audit</span>
+                  <span class="sop-step-meta">200+ files verified</span>
+                </div>
+                <div class="sop-step-node">
+                  <span class="sop-step-num">STEP 04</span>
+                  <span class="sop-step-name">Onboard &amp; ERP</span>
+                  <span class="sop-step-meta">537+ staff ops</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="framework-body" style="margin-top: 1.25rem;">
+              <span class="framework-category">Human Capital Systems</span>
+              <h3 class="framework-title">HR Standard Operating Procedure (SOP) Workflow</h3>
+              <p class="framework-desc">
+                Standardized end-to-end talent acquisition and credential verification pipeline designed for hospital
+                compliance and advisory restructuring.
+              </p>
+            </div>
+          </div>
+
+          <div class="framework-footer-tags">
+            <span class="skill-tag">SOP Architecture</span>
+            <span class="skill-tag">JCI Compliance</span>
+          </div>
+        </article>
+
+        <!-- Card 3: Power BI Operations Dashboard -->
+        <article class="framework-card reveal delay-2">
+          <div>
+            <div class="framework-preview-shell" aria-hidden="true">
+              <div class="preview-topbar">
+                <span>POWER BI · OPS ANALYTICS</span>
+                <span class="preview-pill">LIVE KPI</span>
+              </div>
+              <div class="pbi-kpi-row">
+                <div class="pbi-kpi-box">
+                  <div class="pbi-kpi-val gold">537+</div>
+                  <div class="pbi-kpi-lbl">Workforce</div>
+                </div>
+                <div class="pbi-kpi-box">
+                  <div class="pbi-kpi-val teal">99.2%</div>
+                  <div class="pbi-kpi-lbl">Audit Ready</div>
+                </div>
+                <div class="pbi-kpi-box">
+                  <div class="pbi-kpi-val">53</div>
+                  <div class="pbi-kpi-lbl">TAT Closed</div>
+                </div>
+              </div>
+              <div class="pbi-chart-bars">
+                <div class="pbi-bar" style="height: 45%;"></div>
+                <div class="pbi-bar" style="height: 62%;"></div>
+                <div class="pbi-bar" style="height: 55%;"></div>
+                <div class="pbi-bar highlight" style="height: 82%;"></div>
+                <div class="pbi-bar" style="height: 70%;"></div>
+                <div class="pbi-bar highlight" style="height: 92%;"></div>
+                <div class="pbi-bar" style="height: 78%;"></div>
+              </div>
+            </div>
+
+            <div class="framework-body" style="margin-top: 1.25rem;">
+              <span class="framework-category">Business Intelligence</span>
+              <h3 class="framework-title">Power BI Operations Dashboard</h3>
+              <p class="framework-desc">
+                Executive KPI reporting workspace consolidating recruitment turnaround velocity, headcount analytics,
+                and departmental audit readiness.
+              </p>
+            </div>
+          </div>
+
+          <div class="framework-footer-tags">
+            <span class="skill-tag">Power BI</span>
+            <span class="skill-tag">Excel Modeling</span>
+          </div>
+        </article>
 
       </div>
     </div>
@@ -1079,9 +1266,8 @@
       <nav class="footer-links" aria-label="Footer Navigation">
         <a href="#about">About</a>
         <a href="#experience">Experience</a>
-        <a href="#philosophy">Philosophy</a>
-        <a href="personal-journey.html">Personal Journey ۞</a>
         <a href="#credentials">Credentials</a>
+        <a href="personal-journey.html">Personal Journey ۞</a>
         <a href="#connect">Connect</a>
       </nav>
     </div>
@@ -1126,12 +1312,12 @@
           <span class="hex-quicknav-tooltip">Experience</span>
         </button>
 
-        <button class="hex-quicknav-item" data-target="philosophy" role="menuitem"
-          aria-label="Jump to Philosophy Section">
+        <button class="hex-quicknav-item" data-target="frameworks" role="menuitem"
+          aria-label="Jump to Selected Frameworks Section">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8 5.8 21.3l2.4-7.4L2 9.4h7.6L12 2z" />
+            <path d="M3 3h8v8H3V3zm10 0h8v8h-8V3zM3 13h8v8H3v-8zm10 0h8v8h-8v-8z" />
           </svg>
-          <span class="hex-quicknav-tooltip">Philosophy</span>
+          <span class="hex-quicknav-tooltip">Frameworks</span>
         </button>
 
         <button class="hex-quicknav-item" data-target="personal-preview" role="menuitem"

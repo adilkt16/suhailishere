@@ -122,7 +122,7 @@
   animation: roseGlowPulse 6s ease-in-out infinite;
 }
 
-/* --- Ambient Atmospheric Gradient Drifts (#220C3F & Deep Black) --- */
+/* --- Ambient Atmospheric Gradient Drifts (Midnight Navy & Slate) --- */
 @keyframes ambientDrift1 {
   0%, 100% {
     transform: translate(0, 0) scale(1);

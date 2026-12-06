@@ -1,13 +1,12 @@
 /**
  * Dynamic Gradient & Spotlight Controller
- * Inspired by the reference portfolio's dynamic dual-layer radial gradient,
- * tailored specifically to #220C3F (Dark Purple) and Deep Velvet Black (#06020c).
+ * Executive Midnight Navy (#0B1120 / #0F172A) & Subtle Steel Blue / Champagne Aura
  * 
  * Visual Principle:
- * - Inner layer: Subtle luminous white specular core highlight (depth & glass luminescence)
- * - Outer layer: Expansive #220C3F aura blooming into luminous violet and transitioning
- *   smoothly into velvety obsidian black.
- * - Fluid requestAnimationFrame lerp tracking for desktop mouse movements (60-120fps).
+ * - Inner layer: Subtle specular highlight for executive depth and glass clarity
+ * - Outer layer: Deep Midnight Slate (#0F172A / #1E293B) with subtle Steel Blue (#38BDF8)
+ *   atmospheric wash transitioning seamlessly into #0B1120.
+ * - Fluid requestAnimationFrame lerp tracking for desktop mouse movements.
  * - Smooth touch tracking for mobile and tablet screens.
  * - Organic ambient breathing drift when idle or on mobile before interaction.
  * - Respects prefers-reduced-motion for complete accessibility.
@@ -108,8 +107,8 @@
       const px = Math.round(x);
       const py = Math.round(y);
       spotlight.style.background = `
-        radial-gradient(240px at ${px}px ${py}px, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.04) 35%, transparent 70%),
-        radial-gradient(780px at ${px}px ${py}px, rgba(110, 48, 191, 0.32) 0%, rgba(54, 21, 96, 0.45) 28%, rgba(34, 12, 63, 0.65) 55%, rgba(6, 2, 12, 0.75) 75%, transparent 85%)
+        radial-gradient(260px at ${px}px ${py}px, rgba(226, 184, 87, 0.055) 0%, rgba(56, 189, 248, 0.04) 40%, transparent 72%),
+        radial-gradient(820px at ${px}px ${py}px, rgba(30, 41, 59, 0.42) 0%, rgba(15, 23, 42, 0.55) 38%, rgba(11, 17, 32, 0.78) 72%, transparent 88%)
       `;
     }
 
