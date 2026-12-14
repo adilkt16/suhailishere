@@ -19,18 +19,19 @@ function initScrollAnimations() {
 
   const revealElements = document.querySelectorAll('.reveal');
 
-  // Immediately reveal elements already inside or near the viewport on load
-  function checkInitialVisibility() {
+  // Immediately reveal elements inside or above the viewport on load/scroll
+  function checkVisibility() {
     const windowHeight = window.innerHeight;
     revealElements.forEach(el => {
+      if (el.classList.contains('active')) return;
       const rect = el.getBoundingClientRect();
-      if (rect.top <= windowHeight * 0.95 && rect.bottom >= 0) {
+      if (rect.top <= windowHeight * 1.02) {
         el.classList.add('active');
       }
     });
   }
-  checkInitialVisibility();
-  window.addEventListener('scroll', checkInitialVisibility, { passive: true, once: true });
+  checkVisibility();
+  window.addEventListener('scroll', checkVisibility, { passive: true });
 
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach(entry => {

@@ -15,41 +15,47 @@
   }
 
   .brand-monogram .monogram-badge {
-    width: 28px;
-    height: 28px;
-    font-size: 0.7rem;
+    width: 30px;
+    height: 30px;
+    font-size: 0.72rem;
   }
 
   /* Hero Section Mobile Adaptation */
   .hero-section {
     min-height: auto;
-    padding-top: 2rem;
-    padding-bottom: 3.5rem;
+    padding-top: 1.5rem;
+    padding-bottom: 2.25rem;
   }
 
   .hero-content-container {
-    padding-top: 1rem;
-    padding-bottom: 1rem;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
   }
 
   .hero-grid {
-    gap: 2.5rem;
+    gap: 2.25rem;
+  }
+
+  .hero-eyebrow-badge {
+    font-size: 0.76rem;
+    padding: 0.4rem 0.85rem;
+    margin-bottom: 1.1rem;
   }
 
   .hero-name {
-    font-size: 2.1rem;
-    line-height: 1.2;
+    font-size: 2.05rem;
+    line-height: 1.18;
   }
 
   .hero-designation {
-    font-size: 0.88rem;
-    line-height: 1.45;
+    font-size: 0.96rem;
+    line-height: 1.48;
   }
 
   .hero-statement {
-    font-size: 0.96rem;
-    line-height: 1.7;
-    margin-bottom: 1.75rem;
+    font-size: 0.94rem;
+    line-height: 1.65;
+    margin-bottom: 1.5rem;
   }
 
   .hero-cta-group {
@@ -62,13 +68,54 @@
   .hero-btn-primary,
   .hero-btn-secondary {
     width: 100%;
+    min-height: 48px;
     justify-content: center;
   }
 
-  .hero-btn-tertiary {
-    width: 100%;
-    justify-content: center;
-    padding: 0.65rem 1rem;
+  .hero-visual-frame {
+    max-width: 300px;
+    margin: 0 auto;
+    padding-bottom: 2.8rem;
+  }
+
+  .hero-holo-pedestal {
+    width: 190px;
+    height: 58px;
+  }
+
+  .pedestal-ring-outer {
+    width: 175px;
+    height: 175px;
+  }
+
+  .pedestal-ring-mid {
+    width: 124px;
+    height: 124px;
+  }
+
+  @supports not (aspect-ratio: 1 / 1) {
+    .hero-portrait-hex-wrap {
+      height: 290px;
+    }
+  }
+
+  /* Trust Strip & Audience Selector */
+  .trust-strip-shell {
+    padding: 1rem;
+    border-radius: 18px;
+  }
+
+  .audience-selector-card {
+    padding: 1.15rem 1rem;
+    border-radius: 18px;
+  }
+
+  .audience-heading {
+    font-size: 1.02rem;
+  }
+
+  .audience-btn {
+    padding: 0.82rem 1rem;
   }
 
   .impact-metrics-section {
@@ -76,25 +123,20 @@
   }
 
   .impact-metric-item {
-    padding: 1.25rem 1.25rem;
+    padding: 1.2rem 1.25rem;
   }
 
   .impact-metric-value {
     font-size: 1.65rem;
   }
 
-  .hero-visual-frame {
-    max-width: 320px;
-    margin: 0 auto;
-  }
-
-  .subnav-outer-wrap {
-    display: none;
+  .metrics-footnotes {
+    padding: 0.85rem 1rem;
   }
 
   /* Section Spacing */
   .portfolio-section {
-    padding: 3.5rem 0;
+    padding: 3.25rem 0;
   }
 
   .section-title {
@@ -124,7 +166,7 @@
 
   /* Experience Section */
   .experience-card {
-    padding: 1.75rem 1.25rem;
+    padding: 1.65rem 1.2rem;
     border-radius: 22px;
   }
 
@@ -148,16 +190,13 @@
     border-radius: 24px;
   }
 
-  .philosophy-left-col {
-    padding: 2.25rem 1.25rem;
-  }
-
+  .philosophy-left-col,
   .philosophy-right-col {
-    padding: 2.25rem 1.25rem;
+    padding: 2rem 1.25rem;
   }
 
   .philosophy-quote-lead {
-    font-size: 1.1rem;
+    font-size: 1.08rem;
     padding-left: 1rem;
     margin-bottom: 1.5rem;
   }
@@ -165,6 +204,21 @@
   .philosophy-pillar {
     padding: 1.25rem;
     border-radius: 16px;
+  }
+
+  /* Testimonials */
+  .testimonial-card {
+    padding: 1.6rem 1.25rem;
+    border-radius: 20px;
+  }
+
+  .testimonial-card-top {
+    flex-wrap: wrap;
+  }
+
+  .testimonial-ref-btn {
+    width: 100%;
+    justify-content: center;
   }
 
   /* Personal Bridge Card Mobile Adaptation */
@@ -187,7 +241,127 @@
     justify-content: center;
   }
 
-  /* Dedicated Personal Journey Page Mobile Adaptation */
+  /* Credentials Section */
+  .credential-category-card {
+    padding: 1.75rem 1.25rem;
+    border-radius: 22px;
+  }
+
+  .category-title {
+    font-size: 1.18rem;
+  }
+
+  .credential-item {
+    padding: 1.25rem;
+    border-radius: 16px;
+  }
+
+  .item-name {
+    font-size: 0.96rem;
+  }
+
+  /* Connect Section */
+  .connect-direct-card {
+    padding: 1.65rem 1.1rem;
+    border-radius: 22px;
+  }
+
+  .channel-link-item {
+    padding: 0.95rem 1rem;
+    gap: 0.85rem;
+  }
+
+  .channel-icon-wrap {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+  }
+
+  .channel-value {
+    font-size: 0.88rem;
+    overflow-wrap: anywhere;
+  }
+
+  .channel-email-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 0.25rem;
+  }
+
+  .connect-direct-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .connect-footer-ctas {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .direct-cv-btn,
+  .direct-inquire-btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Floating Hex Quicknav */
+  .speed-dial-wrap,
+  .hex-quicknav-dock {
+    bottom: 1rem;
+    right: 1rem;
+  }
+
+  .speed-dial-container,
+  .speed-dial-trigger,
+  .hex-quicknav-container,
+  .hex-quicknav-trigger {
+    width: 52px;
+    height: 52px;
+  }
+
+  .speed-dial-item,
+  .hex-quicknav-item {
+    width: 44px;
+    height: 44px;
+  }
+
+  .speed-dial-menu,
+  .hex-quicknav-menu {
+    bottom: 62px;
+    right: 4px;
+  }
+
+  .speed-dial-tooltip,
+  .hex-quicknav-tooltip {
+    display: none;
+  }
+
+  /* Footer */
+  .site-footer {
+    padding: 2.5rem 0;
+  }
+
+  .footer-links {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.1rem 1.35rem;
+  }
+
+  /* Personal Journey Page Mobile Adaptation */
+  .pj-header-pill {
+    padding: 0.65rem 1rem;
+  }
+
+  .pj-header-pill .rub-el-hizb-badge {
+    display: none;
+  }
+
+  .return-portfolio-btn {
+    font-size: 0.8rem;
+    padding: 0.4rem 0.85rem;
+  }
+
   .pj-hero-section {
     padding: 3.5rem 0 2.5rem;
   }
@@ -218,257 +392,16 @@
     line-height: 1.7;
   }
 
-  .pj-narrative-card {
-    padding: 2rem 1.25rem;
-    border-radius: 22px;
-  }
-
-  .pj-milestone-highlight {
-    padding: 2rem 1.25rem;
+  .pj-narrative-card,
+  .pj-milestone-highlight,
+  .pj-rose-card,
+  .pj-return-card {
+    padding: 1.85rem 1.25rem;
     border-radius: 22px;
   }
 
   .pj-milestone-title {
     font-size: 1.25rem;
-  }
-
-  .pj-return-card {
-    padding: 2.5rem 1.35rem;
-    border-radius: 24px;
-  }
-
-  .pj-return-btn-group {
-    flex-direction: column;
-    width: 100%;
-  }
-
-  .pj-return-primary-btn,
-  .pj-return-secondary-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Quran Journey Section Mobile Adaptation */
-  .quran-verse-card {
-    padding: 2.25rem 1.25rem;
-    border-radius: 24px;
-    margin-bottom: 2rem;
-  }
-
-  .verse-quranic-badge {
-    font-size: 0.75rem;
-    padding: 0.35rem 0.95rem;
-  }
-
-  .quran-arabic-display {
-    font-size: 1.55rem;
-    line-height: 2.15;
-    margin-bottom: 1.15rem;
-  }
-
-  .quran-english-translation {
-    font-size: 0.96rem;
-    line-height: 1.7;
-  }
-
-  .quran-editorial-grid {
-    gap: 1.75rem;
-  }
-
-  .quran-narrative-card {
-    padding: 2rem 1.25rem;
-    border-radius: 22px;
-  }
-
-  .quran-narrative-heading {
-    font-size: 1.35rem;
-    margin-bottom: 1.25rem;
-  }
-
-  .quran-quote-lead {
-    font-size: 0.92rem;
-    padding: 0.75rem 0.85rem;
-  }
-
-  .quran-achievement-card {
-    padding: 1.25rem 1rem;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.85rem;
-  }
-
-  .achievement-icon-box {
-    width: 42px;
-    height: 42px;
-  }
-
-  .achievement-title {
-    font-size: 1.05rem;
-  }
-
-  .achievement-subtitle {
-    font-size: 0.84rem;
-  }
-
-  .achievement-details {
-    font-size: 0.8rem;
-    line-height: 1.55;
-  }
-
-  .quran-rose-card {
-    padding: 2rem 1.25rem;
-    border-radius: 22px;
-  }
-
-  .rose-art-frame {
-    max-width: 220px;
-    margin: 0.5rem auto;
-  }
-
-  .rose-card-title {
-    font-size: 1.12rem;
-  }
-
-  .rose-card-description {
-    font-size: 0.82rem;
-  }
-
-  /* Credentials Section */
-  .credential-category-card {
-    padding: 1.75rem 1.25rem;
-    border-radius: 22px;
-  }
-
-  .category-title {
-    font-size: 1.18rem;
-  }
-
-  .credential-item {
-    padding: 1.25rem;
-    border-radius: 16px;
-  }
-
-  .item-name {
-    font-size: 0.96rem;
-  }
-
-  /* Connect Section */
-  .connect-direct-card {
-    padding: 1.75rem 1.15rem;
-    border-radius: 22px;
-  }
-
-  .channel-link-item {
-    padding: 0.95rem 1rem;
-    gap: 0.85rem;
-  }
-
-  .channel-icon-wrap {
-    width: 38px;
-    height: 38px;
-    border-radius: 12px;
-  }
-
-  .channel-value {
-    font-size: 0.82rem;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-
-  .connect-direct-footer {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1rem;
-  }
-
-  .direct-inquire-btn {
-    width: 100%;
-    justify-content: center;
-  }
-
-  /* Speed Dial & Hex Quicknav */
-  .speed-dial-wrap,
-  .hex-quicknav-dock {
-    bottom: 1rem;
-    right: 1rem;
-  }
-
-  .speed-dial-container,
-  .speed-dial-trigger,
-  .hex-quicknav-container,
-  .hex-quicknav-trigger {
-    width: 52px;
-    height: 52px;
-  }
-
-  .speed-dial-item,
-  .hex-quicknav-item {
-    width: 44px;
-    height: 44px;
-  }
-
-  .speed-dial-menu,
-  .hex-quicknav-menu {
-    bottom: 62px;
-    right: 4px;
-  }
-
-  .speed-dial-tooltip,
-  .hex-quicknav-tooltip {
-    display: none; /* Hide tooltips on mobile touch */
-  }
-
-  /* Footer */
-  .site-footer {
-    padding: 2.5rem 0;
-  }
-
-  .footer-links {
-    flex-wrap: wrap;
-    justify-content: center;
-    gap: 1.25rem;
-  }
-
-  /* Personal Journey Page Mobile Optimizations */
-  .pj-header-pill {
-    padding: 0.65rem 1rem;
-  }
-
-  .pj-header-pill .rub-el-hizb-badge {
-    display: none;
-  }
-
-  .return-portfolio-btn {
-    font-size: 0.8rem;
-    padding: 0.4rem 0.85rem;
-  }
-
-  .pj-hero-section {
-    padding: 3.5rem 0 2.5rem;
-  }
-
-  .pj-verse-card {
-    padding: 2.25rem 1.25rem;
-    border-radius: 24px;
-    margin-bottom: 2.5rem;
-  }
-
-  .pj-arabic-verse {
-    font-size: 1.65rem;
-    line-height: 2;
-  }
-
-  .pj-verse-translation {
-    font-size: 1.05rem;
-  }
-
-  .pj-narrative-card,
-  .pj-milestone-highlight,
-  .pj-rose-card,
-  .pj-return-card {
-    padding: 1.75rem 1.25rem;
-    border-radius: 22px;
   }
 
   .pj-return-btn-group {
@@ -487,26 +420,12 @@
 @media (min-width: 768px) and (max-width: 1023px) {
   .hero-grid {
     grid-template-columns: 1fr;
-    gap: 3rem;
+    gap: 2.75rem;
   }
 
   .hero-visual-frame {
-    max-width: 380px;
-  }
-
-  .subnav-outer-wrap {
-    display: none;
-  }
-
-  .quran-editorial-grid {
-    grid-template-columns: 1fr;
-    gap: 2.5rem;
-  }
-
-  .quran-rose-card {
-    max-width: 520px;
+    max-width: 340px;
     margin: 0 auto;
-    width: 100%;
   }
 }
 
@@ -517,7 +436,7 @@
   }
 
   .hero-statement {
-    font-size: 1.25rem;
+    font-size: 1.18rem;
   }
 
   .section-title {
@@ -532,4 +451,3 @@
     font-size: 1.55rem;
   }
 }
-

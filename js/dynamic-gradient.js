@@ -20,6 +20,7 @@
     if (!spotlight) return;
 
     const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isCoarsePointer = window.matchMedia('(hover: none), (pointer: coarse)').matches;
 
     // Viewport dimensions
     let width = window.innerWidth;
@@ -36,72 +37,7 @@
     let currentX = targetX;
     let currentY = targetY;
 
-    let isUserInteracting = false;
-    let idleTimer = null;
-    let animTime = 0;
-
-    function resetIdleTimer() {
-      isUserInteracting = true;
-      if (idleTimer) clearTimeout(idleTimer);
-      idleTimer = setTimeout(() => {
-        isUserInteracting = false;
-      }, 3500);
-    }
-
-    // Mouse tracking on desktop
-    window.addEventListener('mousemove', (e) => {
-      targetX = e.clientX;
-      targetY = e.clientY;
-      resetIdleTimer();
-    }, { passive: true });
-
-    // Touch tracking on mobile/tablet
-    window.addEventListener('touchmove', (e) => {
-      if (e.touches && e.touches[0]) {
-        targetX = e.touches[0].clientX;
-        targetY = e.touches[0].clientY;
-        resetIdleTimer();
-      }
-    }, { passive: true });
-
-    window.addEventListener('touchstart', (e) => {
-      if (e.touches && e.touches[0]) {
-        targetX = e.touches[0].clientX;
-        targetY = e.touches[0].clientY;
-        resetIdleTimer();
-      }
-    }, { passive: true });
-
-    // If reduced motion is requested, render static center gradient and return
-    if (prefersReducedMotion) {
-      applySpotlight(targetX, targetY);
-      return;
-    }
-
-    // Animation frame loop with smooth lerp physics
-    function updateFrame() {
-      animTime += 0.015;
-
-      // When user is idle (or on mobile before touch), apply subtle organic ambient drift
-      if (!isUserInteracting) {
-        const driftRadiusX = width * 0.22;
-        const driftRadiusY = height * 0.18;
-        const centerX = width * 0.5;
-        const centerY = height * 0.42;
-
-        targetX = centerX + Math.cos(animTime * 0.7) * driftRadiusX;
-        targetY = centerY + Math.sin(animTime * 1.1) * driftRadiusY;
-      }
-
-      // Smooth linear interpolation (lerp)
-      const ease = 0.09;
-      currentX += (targetX - currentX) * ease;
-      currentY += (targetY - currentY) * ease;
-
-      applySpotlight(currentX, currentY);
-
-      requestAnimationFrame(updateFrame);
-    }
+    let rafId = null;
 
     function applySpotlight(x, y) {
       const px = Math.round(x);
@@ -112,7 +48,42 @@
       `;
     }
 
-    requestAnimationFrame(updateFrame);
+    // For reduced motion or touch/mobile devices, apply a crisp static ambient layer to save battery/FPS
+    if (prefersReducedMotion || isCoarsePointer) {
+      applySpotlight(targetX, targetY);
+      return;
+    }
+
+    function stepLerp() {
+      const ease = 0.1;
+      const dx = targetX - currentX;
+      const dy = targetY - currentY;
+      currentX += dx * ease;
+      currentY += dy * ease;
+
+      applySpotlight(currentX, currentY);
+
+      if (Math.abs(dx) > 0.4 || Math.abs(dy) > 0.4) {
+        rafId = requestAnimationFrame(stepLerp);
+      } else {
+        rafId = null;
+      }
+    }
+
+    function scheduleFrame() {
+      if (!rafId && !document.hidden) {
+        rafId = requestAnimationFrame(stepLerp);
+      }
+    }
+
+    // Mouse tracking on desktop (runs rAF only while interpolating)
+    window.addEventListener('mousemove', (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      scheduleFrame();
+    }, { passive: true });
+
+    applySpotlight(targetX, targetY);
   }
 
   if (document.readyState === 'loading') {

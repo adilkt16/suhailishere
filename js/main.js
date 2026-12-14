@@ -7,6 +7,8 @@
 document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initCopyEmail();
+  initAudienceSelector();
+  initHero3DProjection();
 });
 
 // --- Toast Notification Manager ---
@@ -135,11 +137,21 @@ function initCopyEmail() {
   document.querySelectorAll('[data-copy-email]').forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      const email = 'suhailsidheeq0@gmail.com';
-      if (navigator.clipboard) {
-        navigator.clipboard.writeText(email).then(() => {
-          showToast('Email copied to clipboard: ' + email);
-        }).catch(() => {
+      const email = btn.getAttribute('data-copy-email') || 'suhailsidheeq0@gmail.com';
+      const defaultLabel = btn.textContent.trim();
+
+      const markCopied = () => {
+        showToast('Email copied to clipboard: ' + email);
+        if (btn.classList.contains('channel-copy-btn')) {
+          btn.textContent = 'Copied';
+          setTimeout(() => {
+            btn.textContent = defaultLabel || 'Copy';
+          }, 2200);
+        }
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(email).then(markCopied).catch(() => {
           window.location.href = 'mailto:' + email;
         });
       } else {
@@ -147,5 +159,118 @@ function initCopyEmail() {
       }
     });
   });
+}
+
+// --- Audience Role Selector ---
+function initAudienceSelector() {
+  const buttons = document.querySelectorAll('.audience-btn');
+  const hintEl = document.getElementById('audience-context-hint');
+  if (!buttons.length) return;
+
+  const audienceHints = {
+    recruiter: 'Viewing Experience Timeline & concurrent role labels — also check <a href="#credentials">Credentials</a> and <a href="#connect">Direct Channels</a>.',
+    'hiring-ea': 'Viewing Core Operational Competencies — also inspect <a href="#frameworks">Downloadable SOP &amp; Briefing PDFs</a> and <a href="#experience">Experience</a>.',
+    executive: 'Viewing Proof of Work &amp; Downloadable Briefing Templates — ready to connect via <a href="#connect">Direct Channels</a> or <a href="#testimonials">References</a>.'
+  };
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const roleKey = btn.getAttribute('data-audience');
+      const targetId = btn.getAttribute('data-target');
+
+      buttons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      if (hintEl && audienceHints[roleKey]) {
+        hintEl.innerHTML = audienceHints[roleKey];
+      }
+
+      if (targetId) {
+        const targetEl = document.getElementById(targetId);
+        if (targetEl) {
+          targetEl.classList.remove('audience-target-highlight');
+          void targetEl.offsetWidth;
+          targetEl.classList.add('audience-target-highlight');
+          setTimeout(() => targetEl.classList.remove('audience-target-highlight'), 1600);
+        }
+      }
+    });
+  });
+}
+
+// --- 3D Holographic Hero Prism Interactive Parallax ---
+function initHero3DProjection() {
+  const hero = document.getElementById('hero');
+  const prism = document.getElementById('hero-3d-prism');
+  if (!hero || !prism) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const supportsPoly = typeof CSS !== 'undefined' && CSS.supports && CSS.supports('clip-path', 'polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%)');
+
+  if (prefersReduced || !supportsPoly) return;
+
+  const REST_RX = 3.5;
+  const REST_RY = -7;
+
+  let targetRx = REST_RX;
+  let targetRy = REST_RY;
+  let currentRx = REST_RX;
+  let currentRy = REST_RY;
+  let targetSheenX = 50;
+  let targetSheenY = 35;
+  let currentSheenX = 50;
+  let currentSheenY = 35;
+  let rafId = null;
+
+  function renderFrame() {
+    const ease = 0.12;
+    currentRx += (targetRx - currentRx) * ease;
+    currentRy += (targetRy - currentRy) * ease;
+    currentSheenX += (targetSheenX - currentSheenX) * ease;
+    currentSheenY += (targetSheenY - currentSheenY) * ease;
+
+    prism.style.setProperty('--rx', `${currentRx.toFixed(2)}deg`);
+    prism.style.setProperty('--ry', `${currentRy.toFixed(2)}deg`);
+    prism.style.setProperty('--sheen-x', `${currentSheenX.toFixed(1)}%`);
+    prism.style.setProperty('--sheen-y', `${currentSheenY.toFixed(1)}%`);
+
+    if (
+      Math.abs(targetRx - currentRx) > 0.04 ||
+      Math.abs(targetRy - currentRy) > 0.04 ||
+      Math.abs(targetSheenX - currentSheenX) > 0.2
+    ) {
+      rafId = requestAnimationFrame(renderFrame);
+    } else {
+      rafId = null;
+    }
+  }
+
+  function schedule() {
+    if (!rafId && !document.hidden) {
+      rafId = requestAnimationFrame(renderFrame);
+    }
+  }
+
+  hero.addEventListener('mousemove', (e) => {
+    const rect = prism.getBoundingClientRect();
+    const cx = rect.left + rect.width / 2;
+    const cy = rect.top + rect.height / 2;
+    const nx = Math.max(-1, Math.min(1, (e.clientX - cx) / (rect.width * 1.15)));
+    const ny = Math.max(-1, Math.min(1, (e.clientY - cy) / (rect.height * 1.15)));
+
+    targetRy = REST_RY + nx * 11;
+    targetRx = REST_RX - ny * 8;
+    targetSheenX = 50 + nx * 32;
+    targetSheenY = 35 + ny * 28;
+    schedule();
+  }, { passive: true });
+
+  hero.addEventListener('mouseleave', () => {
+    targetRx = REST_RX;
+    targetRy = REST_RY;
+    targetSheenX = 50;
+    targetSheenY = 35;
+    schedule();
+  }, { passive: true });
 }
 

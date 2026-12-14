@@ -24,20 +24,32 @@ function initNavigation() {
   const speedDialWrap = document.querySelector('.speed-dial-wrap, .hex-quicknav-dock');
   const speedDialTrigger = document.querySelector('.speed-dial-trigger, .hex-quicknav-trigger');
 
-  // --- Smooth Scroll to Target with Header Offset ---
+  // --- Smooth Scroll to Target with Dynamic Sticky Header Offset ---
+  function revealSectionContent(targetElement) {
+    const scope = targetElement.closest('section') || targetElement;
+    if (scope.classList.contains('reveal')) {
+      scope.classList.add('active', 'reveal-instant');
+    }
+    scope.querySelectorAll('.reveal').forEach(el => {
+      el.classList.add('active', 'reveal-instant');
+    });
+  }
+
   function scrollToSection(targetId) {
     const targetElement = document.getElementById(targetId);
     if (!targetElement) return;
 
-    const offset = 75; // Header offset
-    const bodyRect = document.body.getBoundingClientRect().top;
-    const elementRect = targetElement.getBoundingClientRect().top;
-    const elementPosition = elementRect - bodyRect;
-    const offsetPosition = elementPosition - offset;
+    revealSectionContent(targetElement);
 
+    const headerEl = document.querySelector('.header-wrapper, .pj-header-wrapper');
+    const offset = headerEl ? Math.ceil(headerEl.getBoundingClientRect().height + 14) : 86;
+    const elementPosition = targetElement.getBoundingClientRect().top + window.scrollY;
+    const offsetPosition = Math.max(0, elementPosition - offset);
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     window.scrollTo({
       top: offsetPosition,
-      behavior: 'smooth'
+      behavior: prefersReduced ? 'auto' : 'smooth'
     });
   }
 
@@ -82,6 +94,8 @@ function initNavigation() {
     if (mobileDrawer) {
       mobileDrawer.classList.add('open');
       document.body.style.overflow = 'hidden';
+      if (mobileMenuBtn) mobileMenuBtn.setAttribute('aria-expanded', 'true');
+      if (mobileDrawerClose) mobileDrawerClose.focus();
     }
   }
 
@@ -89,6 +103,10 @@ function initNavigation() {
     if (mobileDrawer) {
       mobileDrawer.classList.remove('open');
       document.body.style.overflow = '';
+      if (mobileMenuBtn) {
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+        mobileMenuBtn.focus();
+      }
     }
   }
 
